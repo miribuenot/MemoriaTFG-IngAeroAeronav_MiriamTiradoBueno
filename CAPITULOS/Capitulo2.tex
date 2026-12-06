@@ -6,15 +6,18 @@ En este capítulo se exponen el objetivo general de este Trabajo Fin de Grado y 
 \section{Objetivo General}
 \label{sec:objgen}
 
+El propósito de este Trabajo Fin de Grado es el diseño de una aeronave mediante el uso de superficies planas (facetas) para reducir su sección radar (RCS) y optimizar la modificación de otros parámetros de la geometría alar con el fin compensar la pérdida de rendimiento aerodinámico producido por la introducción de facetas.
+
 \section{Objetivos Específicos}
 \label{sec:objesp}
 Con el fin de alcanzar el objetivo general del Trabajo se han desarrollado los siguientes objetivos específicos para facilitar el desarrollo del mismo:
 \begin{itemize}
-    \item Analizar el funcionamiento e implementación de la versión original de \textit{Dr. Snap!} para identificar y desarrollar o resolver posibles áreas de mejora y problemas de funcionamiento.
-    \item Implementar un \textit{Batch Mode}, que permita analizar gran cantidad de proyectos de \textit{Snap!} de forma simultánea y devuelva los resultados en un formato que facilite su análisis individual y conjunto.
-    \item Blindar \textit{Dr. Snap!} frente a posibles amenazas para proteger el servidor en el que se despliegue.
-    \item Encontrar una ubicación y desplegar una \textit{versión beta} de \textit{Dr. Snap!} abierta a propuestas de mejora.
-    \item Validar el correcto funcionamiento y aportación al desarrollo del pensamiento computacional de las mejoras y nuevas funcionalidades incluidas en \textit{Dr. Snap!} a través de la realización de pruebas experimentales y el análisis de los resultados obtenidos en estas.
+    \item Definir el caso a analizar para identificar las condiciones de vuelo y condiciones de contorno, así como las necesidades aerodinámicas y electromagnéticas de la aeronave a diseñar.
+    \item Seleccionar una aeronave de combate o una geometría similar de la cual haya datos aerodinámicos para así poder validar el modelo inicial. 
+    \item Crear un modelo CAD de la geometría original y validarlo realizando simulaciones aerodinámicas y RCS que permitan ser contrastadas con los resultados presentes en la bibliografía.
+    \item Identificar los parámetros alares influyentes en la variación de RCS y del rendimiento aerodinámico para elaborar diferentes modelos CAD variando cada una de ellas para hallar aportación individual a los coeficientes estudiados.
+    \item Realizar un proceso de optimización para diseñar una aeronave final.
+    \item Comparar las prestaciones de la aeronave original y el modelo final optimizado.
 \end{itemize}
 
 \section{Planificación Temporal}
@@ -23,21 +26,15 @@ El desarrollo de este Trabajo Fin de Grado se ha extendido durante aproximadamen
 
 Teniendo en cuenta lo anterior, el proyecto se ha desarrollado a través de la consecución de diferentes fases que denominaremos \textit{Sprints}. Cada \textit{Sprint} incluye tareas específicas necesarias para el alcance de los objetivos con anterioridad descritos. A continuación se describen brevemente estas fases:
 \begin{itemize}
-    \item \textbf{Sprint 1 (noviembre 2025 - diciembre 2025)} Estudio y análisis de la versión de \textit{Dr. Snap!} desarrollada por Del Prado y búsqueda de problemas de funcionamiento y áreas de mejora. Para ello, se realizó una revisión del código fuente\footnote{El código fuente de la versión de Del Prado de \textit{Dr. Snap!} se puede encontrar en el siguiente repositorio de GitHub: \url{https://github.com/mdelprado2017/Dr_Snap}}, así como un estudio del funcionamiento de \textit{Snap!} y comparativa de las funcionalidades con \textit{Dr. Scratch}\footnote{Podemos acceder a la aplicación web a través de la siguiente dirección: \url{https://www.drscratch.org/}}. 
-    \item \textbf{Sprint 2 (diciembre 2025 - enero 2026)} Implementación del análisis de un proyecto por URL a través de la API de \textit{Snap!} y resolución de problemas de traducción.
-    \item \textbf{Sprint 3 (enero 2026 - febrero 2026)} Desarrollo del \textit{Batch Mode} y refactorización del código para mejorar la eficiencia y legibilidad del mismo. Además de modificar la lógica de parseo de los proyectos \texttt{.xml}.
-    \item \textbf{Sprint 4 (Primera mitad febrero 2026)} Adición del análisis de \textit{scripts} duplicados dentro de los \textit{Malos Hábitos} y resolución de problemas encontrados en el análisis de código muerto.
-    \item \textbf{Sprint 5 (Segunda mitad febrero 2026)} Modificación del logotipo de \textit{Dr. Snap!} y realización de cambios en la interfaz de usuario para mejorar la experiencia de usuario y ajustar al nuevo logotipo.
-    \item \textbf{Sprint 6 (marzo 2026 - abril 2026)} Mejora de la ciberseguridad de la aplicación web, realizar tests de funcionamiento de las medidas aplicadas. Asimismo, inclusión de un aviso de que es una \textit{versión beta} y un formulario de contacto para que los usuarios puedan enviar propuestas de mejora.
-    \item \textbf{Sprint 7 (abril 2026 - mayo 2026)} Despliegue de la \textit{versión beta} de \textit{Dr. Snap!} en un servidor y realización de pruebas de funcionamiento y de ciberseguridad.
-    \item \textbf{Sprint 8 (mayo 2026 - julio 2026)} Refactorización del código y plantillas, así como, eliminación de los que ya no sean necesarios para mejorar la experiencia de usuario y facilitar futuras modificaciones del código.
-    \item \textbf{Sprint 9 (julio 2026 - septiembre 2026)} Realización de pruebas experimentales para validar el correcto funcionamiento de la aplicación web y su contribución al desarrollo del pensamiento computacional. Análisis de los resultados obtenidos y redactar la memoria del proyecto.
-    \item \textbf{Sprint 10 (septiembre 2026)} Entrevista a Jens Mönig y experimento con profesores de secundaria. Diseño de experimento con alumnos en el aula. Incorporación de los resultados y experimento diseñado a la memoria del proyecto y entrega de la misma.
+    \item \textbf{Sprint 1 (noviembre 2025 - diciembre 2025)} Búsqueda de información acerca de perfiles alares y aeronaves facetados, explorando las consecuencias aerodinámicas y elerctromagnéticas de este tipo de diseños. Asimismo, se seleccionó la aeronave de diseño en base a la bibliografía relativa a la misma, datos experimentales, prestaciones electromagnéticas y aerodinámicas y complejidad de reconstrucción del diseño en CAD. 
+    \item \textbf{Sprint 2 (diciembre 2025 - febrero 2026)} Creación del diseño de la aeronave en en Fusion 360. Además, se buscó bibliografía acerca de CFD (Computational Fluid Dynamics) y mallado 3D. También se identificaron los modelos de turbulencia de Ansys Fluent más apropiados para este proyecto.
+    \item \textbf{Sprint 3 (febrero 2026 - abril 2026)} Validación del modelo y estudio de independencia de malla comparando con los resultados experimentales de la bibliografía. Asimismo, se evaluaron los modelos de turbulencia y configuraciones del solver para averiguar mediante los resultados cuáles eran los más apropiados para el presente proyecto.
+    \item \textbf{Sprint 4 (abril 2026 - junio 2026)} Validación de la malla para diferentes regímenes de vuelo. También durante este sprint se elaboraron los diseños de las geometrías de estudio cuyos resultados serán empleados en el proceso de optimización.
+    \item \textbf{Sprint 5 (junio 2026 - octubre 2026)} Simulaciones correspondientes al la geometría original así como a las empleadas para la optimización en las condiciones de vuelo definidas en el Caplitulo \ref{cap:prob}.
+    \item \textbf{Sprint 6 (octubre 2026 - noviembre 2026)} Proceso de optimización, además de creación de la geometría final y obtención de los resultados de la misma. Asimismo, en este sprint se acometió la redacción de la presente memoria.
 \end{itemize}
 
-La consecución de dichos Sprints en el orden descrito se puede revisar en el repositorio de GitHub siguiente, donde, además, se encuentra el código fuente de la aplicación web implementada: \url{https://github.com/miribuenot/Dr_Snap/tree/main}
-
-Asimismo, se muestra en la Figura \ref{fig:gantt_sprints_colores} un diagrama de Gantt con la planificación temporal de los Sprints y las tareas que se han llevado a cabo en cada uno de ellos.
+A continuación, en la Figura \ref{fig:gantt_sprints_colores}, se muestra un diagrama de Gantt con la planificación temporal de los Sprints y las tareas que se han llevado a cabo en cada uno de ellos.
 
 \begin{figure}[htbp]
     \centering
@@ -45,16 +42,19 @@ Asimismo, se muestra en la Figura \ref{fig:gantt_sprints_colores} un diagrama de
     \begin{ganttchart}[
         hgrid,
         vgrid,
-        x unit=1.4cm,
+        x unit=1.25cm,
         y unit title=0.6cm,
-        y unit chart=0.7cm,
+        y unit chart=0.65cm,
         title label font=\bfseries\footnotesize,
+        group label font=\bfseries\footnotesize,
         bar label font=\footnotesize,
         bar height=0.6,
-    ]{1}{11}
+        group height=0.35,
+        group peaks height=0.2,
+    ]{1}{13}
 
-    % Títulos de años y meses
-    \gantttitle{2025}{2} \gantttitle{2026}{9} \\
+    % Títulos de años y meses (Nov 2025 - Nov 2026)
+    \gantttitle{2025}{2} \gantttitle{2026}{11} \\
     \gantttitle{Nov}{1} 
     \gantttitle{Dic}{1} 
     \gantttitle{Ene}{1} 
@@ -65,22 +65,42 @@ Asimismo, se muestra en la Figura \ref{fig:gantt_sprints_colores} un diagrama de
     \gantttitle{Jun}{1} 
     \gantttitle{Jul}{1} 
     \gantttitle{Ago}{1} 
-    \gantttitle{Sep}{1} \\
+    \gantttitle{Sep}{1} 
+    \gantttitle{Oct}{1} 
+    \gantttitle{Nov}{1} \\
 
-    % Sprints con colores personalizados
-    \ganttbar[bar/.style={fill=red!30, draw=red!80, rounded corners=2pt}]{Sprint 1: Análisis Inicial}{1}{2} \\
-    \ganttbar[bar/.style={fill=orange!30, draw=orange!80, rounded corners=2pt}]{Sprint 2: API \& Traducción}{2}{3} \\
-    \ganttbar[bar/.style={fill=yellow!40, draw=yellow!90, rounded corners=2pt}]{Sprint 3: Batch Mode \& Parseo}{3}{4} \\
-    \ganttbar[bar/.style={fill=green!30, draw=green!80, rounded corners=2pt}]{Sprint 4: Scripts Duplicados}{4}{4.45} \\
-    \ganttbar[bar/.style={fill=teal!30, draw=teal!80, rounded corners=2pt}]{Sprint 5: Logo \& Interfaz}{4.55}{5} \\
-    \ganttbar[bar/.style={fill=cyan!30, draw=cyan!80, rounded corners=2pt}]{Sprint 6: Ciberseguridad \& Versión Beta}{5}{6} \\
-    \ganttbar[bar/.style={fill=blue!30, draw=blue!80, rounded corners=2pt}]{Sprint 7: Despliegue}{6}{7} \\
-    \ganttbar[bar/.style={fill=violet!30, draw=violet!80, rounded corners=2pt}]{Sprint 8: Refactorización}{7}{9} \\
-    \ganttbar[bar/.style={fill=magenta!30, draw=magenta!80, rounded corners=2pt}]{Sprint 9: Pruebas y Memoria}{9}{11} \\
-    \ganttbar[bar/.style={fill=gray!30, draw=gray!80, rounded corners=2pt}]{Sprint 10: Entrevistas y Cierre}{11}{11}
+    % Sprint 1 (Nov - Dic 2025)
+    \ganttgroup[group/.style={fill=red!70, draw=red!90}]{Sprint 1}{1}{2} \\
+    \ganttbar[bar/.style={fill=red!25, draw=red!80, rounded corners=2pt}]{Búsqueda bibliográfica (aeronaves facetadas)}{1}{1.3} \\
+    \ganttbar[bar/.style={fill=red!25, draw=red!80, rounded corners=2pt}]{Selección de la aeronave de referencia}{1.7}{2} \\
+
+    % Sprint 2 (Ene 2026)
+    \ganttgroup[group/.style={fill=orange!70, draw=orange!90}]{Sprint 2}{3}{3} \\
+    \ganttbar[bar/.style={fill=orange!25, draw=orange!80, rounded corners=2pt}]{Diseño CAD de la aeronave en Fusion 360}{3}{2.6} \\
+    \ganttbar[bar/.style={fill=orange!25, draw=orange!80, rounded corners=2pt}]{Estudio CFD, mallado 3D y modelos de turbulencia}{3.4}{3} \\
+
+    % Sprint 3 (Feb - Jul 2026)
+    \ganttgroup[group/.style={fill=yellow!80, draw=yellow!95!black}]{Sprint 3}{4}{9} \\
+    \ganttbar[bar/.style={fill=yellow!35, draw=yellow!90!black, rounded corners=2pt}]{Estudio de independencia de malla}{4}{6.5} \\
+    \ganttbar[bar/.style={fill=yellow!35, draw=yellow!90!black, rounded corners=2pt}]{Validación experimental y ajuste del solver}{6.5}{9} \\
+
+    % Sprint 4 (Jul - Sep 2026)
+    \ganttgroup[group/.style={fill=green!70, draw=green!90}]{Sprint 4}{9}{11} \\
+    \ganttbar[bar/.style={fill=green!25, draw=green!80, rounded corners=2pt}]{Validación de malla en distintos regímenes de vuelo}{9}{9.8} \\
+    \ganttbar[bar/.style={fill=green!25, draw=green!80, rounded corners=2pt}]{Diseño de geometrías para optimización}{10.2}{11} \\
+
+    % Sprint 5 (Oct 2026)
+    \ganttgroup[group/.style={fill=cyan!70, draw=cyan!90}]{Sprint 5}{12}{12} \\
+    \ganttbar[bar/.style={fill=cyan!25, draw=cyan!80, rounded corners=2pt}]{Simulaciones CFD de la geometría original}{12}{11.6} \\
+    \ganttbar[bar/.style={fill=cyan!25, draw=cyan!80, rounded corners=2pt}]{Simulaciones CFD de geometrías de optimización}{12.4}{12} \\
+
+    % Sprint 6 (Nov 2026)
+    \ganttgroup[group/.style={fill=blue!70, draw=blue!90}]{Sprint 6}{13}{13} \\
+    \ganttbar[bar/.style={fill=blue!25, draw=blue!80, rounded corners=2pt}]{Optimización y diseño de la geometría final}{13}{12.6} \\
+    \ganttbar[bar/.style={fill=blue!25, draw=blue!80, rounded corners=2pt}]{Resultados finales y redacción de la memoria}{13.4}{13}
 
     \end{ganttchart}
     }
-    \caption{Diagrama de Gantt de los Sprints del proyecto.}
+    \caption{Diagrama de Gantt de las tareas y Sprints del proyecto.}
     \label{fig:gantt_sprints_colores}
 \end{figure}

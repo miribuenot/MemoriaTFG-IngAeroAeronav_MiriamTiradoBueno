@@ -1,4 +1,189 @@
 \cleardoublepage
 \appendix
-\chapter{Manual de usuario}
-\label{app:manual}
+
+\chapter{Estudio preliminar de selección de aeronaves}
+\label{anexo:cribado_aeronaves}
+
+En este apéndice se presenta el análisis técnico individualizado de las catorce aeronaves y prototipos evaluados durante la primera fase de selección del proyecto. Para cada candidato se examinan su régimen operativo de vuelo, el grado de integración entre ala y fuselaje, la viabilidad geométrica de discretizar su superficie mediante facetas planas y los principales factores que condicionan su sección radar (RCS).
+
+\section{Eurofighter Typhoon (EF-2000)}
+
+El Eurofighter Typhoon (Figura~\ref{fig:anexo_ef2000}) es un caza polivalente europeo con configuración de ala en delta y planos delanteros tipo \textit{canard}, con una longitud de $15.96\ \mathrm{m}$ y una envergadura de $10.95\ \mathrm{m}$. Opera en régimen transónico alto y supersónico (hasta $M \approx 2.0$).
+
+Desde el punto de vista geométrico, presenta una marcada discontinuidad entre el ala y el fuselaje, además de grandes tomas de aire ventrales bajo el morro. Asimismo, el facetado de las superficies \textit{canard} resultaría aerodinámicamente perjudicial para el control de flujo en el extradós alar, y su gran estabilizador vertical actúa como un potente reflector radar lateral, lo que motiva su descarte.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/eurofighter.jpg}
+    \caption{Eurofighter Typhoon (EF-2000) \cite{img_ef2000}.}
+    \label{fig:anexo_ef2000}
+\end{figure}
+
+\section{Mikoyan MiG-31 (Foxhound)}
+
+El Mikoyan MiG-31 (Figura~\ref{fig:anexo_mig31}) es un interceptor pesado de largo alcance ($22.62\ \mathrm{m}$ de longitud y $13.46\ \mathrm{m}$ de envergadura) diseñado para volar en la estratosfera en régimen supersónico alto (hasta $M = 2.83$), compensando su elevada resistencia aerodinámica mediante plantas motrices de gran empuje.
+
+Su configuración muestra una nula integración entre el ala y un fuselaje voluminoso de secciones ya mayoritariamente planas, por lo que el margen de mejora mediante facetado adicional es muy reducido. Además, sus tomas de aire rectangulares dejan expuestos los álabes del compresor y su doble deriva vertical dispuesta prácticamente a $90^\circ$ respecto a los estabilizadores horizontales genera reflectores diedros de muy alta RCS \cite{knott2004}.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/foxhound.jpg}
+    \caption{Mikoyan MiG-31 (Foxhound) \cite{img_mig31}.}
+    \label{fig:anexo_mig31}
+\end{figure}
+
+\section{McDonnell Douglas F/A-18 C/D Hornet}
+
+El F/A-18 C/D Hornet (Figura~\ref{fig:anexo_f18}) es un caza embarcado polivalente ($17.10\ \mathrm{m}$ de longitud y $12.30\ \mathrm{m}$ de envergadura) que opera principalmente en régimen transónico alto y supersónico bajo ($M = 0.8\mbox{--}1.8$), limitado en alta velocidad por sus tomas de aire fijas.
+
+Presenta una baja integración ala-fuselaje y numerosos salientes, soportes subalares y encuentros a $90^\circ$ que incrementan notablemente su firma radar. Aunque en versiones posteriores (F/A-18E/F Super Hornet) se redujo parcialmente la RCS mediante alineación de bordes y materiales absorbentes de radar (RAM), su geometría base resulta poco adecuada para aplicar un facetado puro.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/cdhornet.jpg}
+    \caption{McDonnell Douglas F/A-18 C/D Hornet \cite{img_f18}.}
+    \label{fig:anexo_f18}
+\end{figure}
+
+\section{McDonnell Douglas F-15C Eagle}
+
+El McDonnell Douglas F-15C (Figura~\ref{fig:anexo_f15}) es un caza de superioridad aérea supersónico ($19.43\ \mathrm{m}$ de longitud y $13.05\ \mathrm{m}$ de envergadura) capaz de alcanzar $M = 2.5$. A pesar de contar con tomas de aire rectangulares de geometría sencilla, existe una clara separación estructural entre el fuselaje central y las alas.
+
+Su principal inconveniente reside en sus dos grandes estabilizadores verticales que penalizan severamente la sección radar lateral y trasera. Como antecedente, la variante experimental \textit{F-15SE Silent Eagle} evidenció las limitaciones inherentes de intentar convertir esta célula convencional en una plataforma furtiva sin rediseñar su arquitectura global.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/strikeeagle.jpg}
+    \caption{McDonnell Douglas F-15C Eagle \cite{img_f15}.}
+    \label{fig:anexo_f15}
+\end{figure}
+
+\section{Northrop Grumman B-2 Spirit}
+
+El Northrop Grumman B-2 Spirit (Figura~\ref{fig:anexo_b2}) es un bombardero estratégico en configuración pura de ala volante ($21.00\ \mathrm{m}$ de longitud y $52.40\ \mathrm{m}$ de envergadura), optimizado para vuelo de largo alcance en régimen subsónico alto ($M \approx 0.85$) y penalizado en régimen supersónico por problemas de estabilidad direccional al carecer de empenajes verticales.
+
+Aunque cumple el requisito de integración total ala-fuselaje, el B-2 representa el paradigma de diseño de baja observabilidad ya consolidado mediante bordes en diente de sierra y superficies continuamente curvadas, por lo que no resulta adecuado como línea base no furtiva sobre la que evaluar el efecto comparativo del facetado.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/B2.jpg}
+    \caption{Northrop Grumman B-2 Spirit \cite{img_b2}.}
+    \label{fig:anexo_b2}
+\end{figure}
+
+\section{Northrop Grumman X-47B UCAS-D}
+
+El Northrop Grumman X-47B (Figura~\ref{fig:anexo_x47b}) es un demostrador no tripulado embarcado con arquitectura de ala volante ($11.63\ \mathrm{m}$ de longitud y $18.92\ \mathrm{m}$ de envergadura), diseñado para operar en crucero subsónico alto ($M \approx 0.85$) priorizando la autonomía frente a la velocidad supersónica.
+
+Al igual que el B-2 Spirit, se trata de una plataforma concebida desde su origen bajo criterios avanzados de baja observabilidad radar e infrarroja, además de contar con escasa información geométrica detallada de dominio público, motivo por el cual fue descartado.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/ucasD.jpg}
+    \caption{Northrop Grumman X-47B UCAS-D \cite{img_x47b}.}
+    \label{fig:anexo_x47b}
+\end{figure}
+
+\section{General Dynamics F-16XL}
+
+El General Dynamics F-16XL (Figura~\ref{fig:anexo_f16xl}) es un prototipo derivado del F-16 dotado de un ala en delta flechada modificada ($16.51\ \mathrm{m}$ de longitud y $10.44\ \mathrm{m}$ de envergadura), capaz de mantener vuelo de supercrucero supersónico sin postcombustión.
+
+Presenta una transición suave entre fuselaje y ala, aunque conserva un estabilizador vertical convencional de gran altura. Su descarte obedece a que su eficiencia aerodinámica depende estrechamente de perfiles supercríticos con curvaturas y torsiones muy específicas; sustituir dichas superficies por paneles planos destruiría sus propiedades aerodinámicas originales.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/F-16XL_NASA.jpg}
+    \caption{General Dynamics F-16XL \cite{img_f16xl}.}
+    \label{fig:anexo_f16xl}
+\end{figure}
+
+\section{Sukhoi Su-27 (Flanker)}
+
+El Sukhoi Su-27 (Figura~\ref{fig:anexo_su27}) es un caza pesado supersónico ($21.90\ \mathrm{m}$ de longitud y $14.70\ \mathrm{m}$ de envergadura) con una notable integración aerodinámica entre fuselaje y ala, llegando el cuerpo central a generar alrededor del $40\%$ de la sustentación total.
+
+No obstante, no constituye un ala volante pura: las góndolas motrices suspendidas bajo el fuselaje, el túnel central entre ambos motores, las tomas de aire que dejan visibles los álabes y las dos derivas verticales impiden su discretización mediante facetas planas efectivas frente al radar.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/flanker.jpg}
+    \caption{Sukhoi Su-27 (Flanker) \cite{img_su27}.}
+    \label{fig:anexo_su27}
+\end{figure}
+
+\section{WZ-8 (Wuzhen-8)}
+
+El WZ-8 (Figura~\ref{fig:anexo_wz8}) es un vehículo aéreo no tripulado de reconocimiento de alta velocidad con configuración de cuerpo sustentador en delta y derivas marginales tipo \textit{winglet} ($11.50\ \mathrm{m}$ de longitud y $6.70\ \mathrm{m}$ de envergadura aproximadas). Es lanzado desde una aeronave nodriza a gran altitud y propulsado mediante motores cohete hasta régimen supersónico alto e hipersónico.
+
+Aunque su geometría es fácilmente facetable y carece de cola vertical central, su sistema de propulsión cohete genera una firma térmica e infrarroja extremadamente elevada y su perfil de misión balístico-planeador difiere por completo del régimen de crucero aerodinámico objeto de este estudio.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/wz8.jpg}
+    \caption{Vehículo no tripulado de alta velocidad WZ-8 \cite{img_wz8}.}
+    \label{fig:anexo_wz8}
+\end{figure}
+
+\section{Kratos XQ-58A Valkyrie}
+
+El Kratos XQ-58A Valkyrie (Figura~\ref{fig:anexo_xq58a}) es un vehículo aéreo no tripulado táctico de bajo coste ($9.14\ \mathrm{m}$ de longitud y $8.23\ \mathrm{m}$ de envergadura) diseñado para vuelo de crucero en régimen subsónico alto ($M \approx 0.85$).
+
+Incorpora un fuselaje central de sección transversal trapezoidal (en forma de diamante) con bordes afilados, toma de aire dorsal oculta y empenaje en V, por lo que ya integra de origen soluciones geométricas de reducción de firma radar y no constituye un ala volante pura.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/valkirie.jpg}
+    \caption{Kratos XQ-58A Valkyrie \cite{img_xq58a}.}
+    \label{fig:anexo_xq58a}
+\end{figure}
+
+\section{Dassault nEUROn}
+
+El Dassault nEUROn (Figura~\ref{fig:anexo_neuron}) es un demostrador tecnológico europeo de UCAV furtivo en configuración de ala volante ($9.50\ \mathrm{m}$ de longitud y $12.50\ \mathrm{m}$ de envergadura) optimizado para misiones de penetración en régimen subsónico alto ($M \approx 0.80$).
+
+Si bien cumple con la arquitectura de ala volante sin estabilizadores verticales, ya es una plataforma altamente optimizada para baja observabilidad radar e infrarroja y dispone de una toma de aire dorsal en forma de W con curvaturas tridimensionales complejas que dificultan su discretización mediante facetas planas simples.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/dassault.jpg}
+    \caption{Demostrador tecnológico Dassault nEUROn \cite{img_neuron}.}
+    \label{fig:anexo_neuron}
+\end{figure}
+
+\section{Northrop/McDonnell Douglas YF-23}
+
+El YF-23 (Figura~\ref{fig:anexo_yf23}) es un prototipo de caza furtivo supersónico ($20.60\ \mathrm{m}$ de longitud y $13.30\ \mathrm{m}$ de envergadura, capaz de alcanzar $M > 1.6$ en supercrucero) con configuración de cuerpo sustentador altamente integrado y empenaje en V que cumple simultáneamente funciones de control direccional y longitudinal.
+
+A pesar de sus excelentes prestaciones aerodinámicas y furtivas, se trata de un diseño ya optimizado para baja observabilidad y con una geometría muy compleja en el carenado de sus góndolas motrices superiores, además de carecer de datos geométricos públicos detallados.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/yf23.jpg}
+    \caption{Prototipo Northrop/McDonnell Douglas YF-23 \cite{img_yf23}.}
+    \label{fig:anexo_yf23}
+\end{figure}
+
+\section{SAAB 35 Draken (J 35)}
+
+El SAAB 35 Draken (Figura~\ref{fig:anexo_draken}) es un interceptor supersónico sueco ($15.35\ \mathrm{m}$ de longitud y $9.42\ \mathrm{m}$ de envergadura, velocidad máxima $M \approx 2.0$) pionero en el empleo de una planta en doble delta con elevada integración entre ala y fuselaje. La pronunciada flecha de su delta interior mantiene el borde de ataque por detrás del cono de Mach en régimen supersónico.
+
+Sus líneas rectas en planta lo convierten en un candidato muy favorable para ser discretizado mediante paneles planos; sin embargo, conserva un estabilizador vertical convencional de gran superficie que obligaría a modificar su empenaje (sustituyéndolo por \textit{winglets} o cola en V) para evitar un retorno radar elevado, quedando por ello en segundo lugar tras el cribado inicial.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/j35.jpg}
+    \caption{SAAB 35 Draken (J 35) \cite{img_draken}.}
+    \label{fig:anexo_draken}
+\end{figure}
+
+\section{Boeing X-45C}
+
+El Boeing X-45C (Figura~\ref{fig:anexo_x45c}) es un demostrador UCAV de ala volante pura ($11.89\ \mathrm{m}$ de longitud, $14.94\ \mathrm{m}$ de envergadura y $1.22\ \mathrm{m}$ de altura) concebido para vuelo de crucero táctico a $M = 0.85$ y $40\,000\ \mathrm{ft}$ ($\approx 12.2\ \mathrm{km}$) \cite{wise2003}.
+
+Reúne todas las características geométricas buscadas en el cribado preliminar: ausencia total de estabilizadores verticales, toma de aire dorsal integrada que oculta los álabes del motor y un extradós continuamente curvado idóneo para evaluar la transición hacia una superficie facetada. Por estas razones fue seleccionado inicialmente, aunque posteriormente hubo de ser sustituido por la configuración abierta SACCON debido a la falta de planos detallados de sus secciones alares y de bases de datos experimentales públicas para validar el modelo numérico.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{img/x45C.jpg}
+    \caption{Boeing X-45C \cite{img_x45c}.}
+    \label{fig:anexo_x45c}
+\end{figure}

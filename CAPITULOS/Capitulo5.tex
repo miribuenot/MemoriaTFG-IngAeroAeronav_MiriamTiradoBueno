@@ -1,2 +1,226 @@
 \chapter{Definición del Problema}
 \label{cap:prob}
+
+En este capítulo se presenta el problema que va a ser foco de estudio del presente Trabajo de Fin de Grado. A continuación, se van a definir la misión y condiciones de vuelo y contorno de dicha misión. Además, en este capítulo se expone la metodología seguida durante la elaboración del presente trabajo fin de grado.
+
+\section{Definición de la misión}
+
+Revisando el objetivo general de este proyecto, vemos que abarca el diseño y estudio de geometrías para tener mejores habilidades como aeronaves de combate. Esto se consigue reduciendo su sección radar, pues además de brindar una mayor seguridad hacia la vida del piloto, la baja observabilidad permite unas mayores consecuencias en la infraestructura del enemigo al efectuar un ataque. Además, no podemos provocar con la reducción de la observabilidad una disminución del rendimiento aerodinámico, pues esta ocasionaría un aumento del combustible necesario para realizar las mismas maniobras, haciendo menor a su vez la autonomía. Por consiguiente, se debe llegar a un equilibrio entre ambas características, tratando de, al menos, mantener las prestaciones aerodinámicas de la aeronave original.
+
+Dicho esto, hay que tener claro que dependiendo del régimen y condiciones de vuelo las prestaciones de la aeronave, tanto aerodinámicas como electromagnéticas, son diferentes. Teniendo en cuenta esto, nos vemos obligados a elegir un punto de diseño desde el punto de vista de las condiciones de contorno, y al mismo tiempo tratar de que el diseño final no disminuya en gran medida las prestaciones en las condiciones de vuelo que no forman parte del punto de diseño.
+
+Teniendo en cuenta lo anterior, lo más lógico es elegir como punto de diseño las condiciones en las que una aeronave de este tipo se encuentra durante la mayor parte del tiempo que desempeña su función. Vamos a verlo en detalle:
+
+\subsection{Condiciones de vuelo}
+
+Dado que una aeronave de combate o de ataque furtivo invierte la mayor parte del tiempo de misión en fase de tránsito hacia y desde la zona de operaciones, se ha seleccionado el \textbf{régimen de crucero a alta cota} como condición nominal de estudio \cite{raymer2018}. Concretamente, se han establecido los siguientes parámetros:
+
+\begin{itemize}
+    \item \textbf{Altitud de vuelo ($h = 11\ \mathrm{km}$):} Esta cota se sitúa en el límite superior de la troposfera, coincidiendo con la base de la tropopausa en la Atmósfera Estándar Internacional (ISA). Dentro de la troposfera ($h \le 11\ \mathrm{km}$), la temperatura desciende linealmente con la altitud hasta estabilizarse en $T = 216.65\ \mathrm{K}$ según la Ecuación~(\ref{eq:temperatura_isa}):
+    \begin{equation}
+        T = T_0 + \beta h
+        \label{eq:temperatura_isa}
+    \end{equation}
+    donde $T$ es la temperatura estática a la altitud de vuelo, $T_0 = 288.15\ \mathrm{K}$ es la temperatura estándar a nivel del mar y $\beta = -0.0065\ \mathrm{K/m}$ es el gradiente térmico vertical en la troposfera. A partir de esta distribución térmica, la presión estática atmosférica se calcula mediante la Ecuación~(\ref{eq:presion_isa}):
+    \begin{equation}
+        p = p_0 \left(\frac{T}{T_0}\right)^{-\frac{g_0}{\beta R_g}}
+        \label{eq:presion_isa}
+    \end{equation}
+    donde $p$ es la presión estática a la cota de estudio, $p_0 = 101325\ \mathrm{Pa}$ es la presión estándar a nivel del mar, $g_0 = 9.80665\ \mathrm{m/s^2}$ es la aceleración de la gravedad estándar y $R_g = 287.05\ \mathrm{J/(kg\cdot K)}$ es la constante particular del aire seco. Evaluando la Ecuación~(\ref{eq:presion_isa}) a $h = 11\ \mathrm{km}$, se obtiene una presión estática de $p \approx 22632\ \mathrm{Pa}$ ($22.63\ \mathrm{kPa}$). A partir de la presión y la temperatura, la densidad del aire se obtiene mediante la ecuación de estado de los gases ideales, recogida en la Ecuación~(\ref{eq:gases_ideales}):
+    \begin{equation}
+        \rho = \frac{p}{R_g T}
+        \label{eq:gases_ideales}
+    \end{equation}
+    donde $\rho$ es la densidad del aire a la altitud de vuelo. Evaluando la Ecuación~(\ref{eq:gases_ideales}) a $h = 11\ \mathrm{km}$, se obtiene $\rho \approx 0.364\ \mathrm{kg/m^3}$, lo que supone aproximadamente un $30\%$ de la densidad estándar a nivel del mar ($\rho_0 = 1.225\ \mathrm{kg/m^3}$).
+
+    Asimismo, dado que las simulaciones CFD requieren caracterizar los efectos viscosos en la capa límite y calcular el número de Reynolds, la viscosidad dinámica del aire se determina mediante la ley de Sutherland, recogida en la Ecuación~(\ref{eq:sutherland}):
+    \begin{equation}
+        \mu = \mu_{\mathrm{ref}} \left(\frac{T}{T_{\mathrm{ref}}}\right)^{3/2} \frac{T_{\mathrm{ref}} + S_\mu}{T + S_\mu}
+        \label{eq:sutherland}
+    \end{equation}
+    donde $\mu$ es la viscosidad dinámica del aire, $\mu_{\mathrm{ref}} = 1.716 \cdot 10^{-5}\ \mathrm{Pa\cdot s}$ es la viscosidad de referencia a la temperatura $T_{\mathrm{ref}} = 273.15\ \mathrm{K}$ y $S_\mu = 110.4\ \mathrm{K}$ es la constante de Sutherland para el aire. Sustituyendo $T = 216.65\ \mathrm{K}$ en la Ecuación~(\ref{eq:sutherland}), resulta una viscosidad dinámica de $\mu \approx 1.422 \cdot 10^{-5}\ \mathrm{Pa\cdot s}$.
+
+    Por otro lado, la fuerza de resistencia aerodinámica total viene dada por la Ecuación~(\ref{eq:resistencia}):
+    \begin{equation}
+        D = \frac{1}{2} \rho U_\infty^2 S C_D
+        \label{eq:resistencia}
+    \end{equation}
+    donde $D$ es la fuerza de resistencia aerodinámica, $U_\infty$ es la velocidad de la corriente libre sin perturbar (velocidad verdadera de vuelo), $S$ es la superficie alar de referencia y $C_D$ es el coeficiente de resistencia aerodinámica total. A su vez, en régimen compresible, este coeficiente puede descomponerse en sus distintas contribuciones físicas mediante la Ecuación~(\ref{eq:cd_descomposicion}) \cite{raymer2018}:
+
+    \begin{equation}
+        C_D = \underbrace{C_{D,f} + C_{D,p}}_{C_{D,0}} + C_{D,i} + C_{D,w}
+        \label{eq:cd_descomposicion}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $C_{D,f}$ es el \textbf{coeficiente de resistencia de fricción superficial}, originado por los esfuerzos cortantes viscosos (gobernados por $\mu$) dentro de la capa límite en contacto con la superficie mojada de la aeronave.
+        \item $C_{D,p}$ es el \textbf{coeficiente de resistencia de forma (o de presión)}, debido a la distribución asimétrica de presiones entre el borde de ataque y el borde de salida provocada por el espesor del perfil y el desprendimiento de la capa límite en la estela. La suma $C_{D,0} = C_{D,f} + C_{D,p}$ constituye la \textbf{resistencia parásita} (independiente de la sustentación).
+        \item $C_{D,i}$ es el \textbf{coeficiente de resistencia inducida}, asociado directamente a la generación de sustentación en alas de envergadura finita debido a los torbellinos de punta de ala y la deflexión hacia abajo de la corriente (\textit{downwash}), siendo proporcional al cuadrado del coeficiente de sustentación ($C_{D,i} \propto C_L^2$).
+        \item $C_{D,w}$ es el \textbf{coeficiente de resistencia de onda}, que aparece en régimen transónico y supersónico a causa de la pérdida de presión de remanso a través de las ondas de choque y de la interacción choque-capa límite.
+    \end{itemize}
+    Operar a $h = 11\ \mathrm{km}$ reduce drásticamente la densidad $\rho$ en la Ecuación~(\ref{eq:resistencia}), disminuyendo la resistencia parásita asociada a $C_{D,0}$ para una velocidad dada, sin llegar a altitudes excesivas donde la baja densidad obligaría a volar con un coeficiente de sustentación $C_L$ demasiado elevado (lo que dispararía el término $C_{D,i}$). Adicionalmente, la baja temperatura ambiente en la tropopausa mejora el rendimiento termodinámico y reduce el consumo específico de los motores a reacción (turbofán) \cite{raymer2018}, mientras que desde el punto de vista táctico permite operar muy por encima del techo efectivo de los sistemas de defensa antiaérea de corto alcance (SHORAD, misiles portátiles MANPADS y artillería antiaérea), cuyo alcance vertical se limita habitualmente a cotas bajas inferiores a $3\mbox{--}5\ \mathrm{km}$ \cite{ball2003}.
+    
+    \item \textbf{Número de Mach ($M = 0.85$):} Corresponde a un régimen subsónico alto (transónico inferior) típico de crucero táctico \cite{raymer2018}. La velocidad local del sonido en el aire se determina mediante la Ecuación~(\ref{eq:velocidad_sonido}):
+    \begin{equation}
+        a = \sqrt{\gamma R_g T}
+        \label{eq:velocidad_sonido}
+    \end{equation}
+    donde $a$ es la velocidad del sonido a la altitud de operación y $\gamma = 1.4$ es el coeficiente de dilatación adiabática del aire. Evaluando la Ecuación~(\ref{eq:velocidad_sonido}) a $h = 11\ \mathrm{km}$ ($T = 216.65\ \mathrm{K}$), se obtiene $a \approx 295.1\ \mathrm{m/s}$. Por su parte, el número de Mach relaciona la velocidad de la corriente libre con dicha velocidad del sonido según la Ecuación~(\ref{eq:mach}):
+    \begin{equation}
+        M = \frac{U_\infty}{a}
+        \label{eq:mach}
+    \end{equation}
+    donde $M$ es el número de Mach, resultando una velocidad de vuelo de $U_\infty \approx 250.8\ \mathrm{m/s}$ para $M = 0.85$. Para evaluar su impacto en la autonomía, se atiende a la ecuación de alcance de Breguet para aeronaves propulsadas por motores a reacción (como los turbofán empleados en plataformas tácticas), expresada en la Ecuación~(\ref{eq:breguet}) \cite{raymer2018}:
+    \begin{equation}
+        R = \frac{a M}{c_E} \frac{C_L}{C_D} \ln\left(\frac{W_i}{W_f}\right)
+        \label{eq:breguet}
+    \end{equation}
+    donde $R$ es el alcance máximo, $c_E$ es el consumo específico de empuje del motor, $C_L$ es el coeficiente de sustentación, $W_i$ es el peso inicial de la aeronave al comienzo del crucero y $W_f$ es el peso final tras consumir el combustible. De acuerdo con la Ecuación~(\ref{eq:breguet}), maximizar el alcance exige maximizar el parámetro aerodinámico de crucero $M \cdot (C_L/C_D)$. 
+    
+    Sin embargo, al aumentar $M$, el flujo local que se acelera sobre el extradós alar alcanza velocidad sónica ($M_{\mathrm{local}} = 1$) cuando la corriente libre alcanza el denominado \textbf{Mach crítico ($M_{\mathrm{cr}}$)}. Si se continúa incrementando la velocidad por encima de $M_{\mathrm{cr}}$, se desarrollan bolsas supersónicas rematadas por ondas de choque normales que engrosan o llegan a desprender la capa límite. Esto provoca un crecimiento brusco y no lineal del término $C_{D,w}$ de la Ecuación~(\ref{eq:cd_descomposicion}) a partir de un umbral conocido como \textbf{Mach de divergencia de resistencia ($M_{\mathrm{dd}}$)}, definido habitualmente como el número de Mach para el cual la pendiente de la curva de resistencia alcanza $\mathrm{d}C_D/\mathrm{d}M = 0.1$ \cite{raymer2018}. Fijar el punto de diseño en $M = 0.85$ permite maximizar el producto $M \cdot (C_L/C_D)$ situándose justo por debajo de $M_{\mathrm{dd}}$, evitando así la penalización severa de $C_{D,w}$, el aumento abrupto del consumo de combustible y el incremento de la firma térmica e infrarroja derivado de requerir mayores regímenes de empuje.
+    
+    \item \textbf{Barrido de ángulos de ataque ($\alpha \in [-4^\circ, 10^\circ]$, con $\Delta\alpha = 2^\circ$):} En vuelo de crucero horizontal y uniforme, la sustentación debe equilibrar el peso instantáneo de la aeronave ($L = n W$, con factor de carga $n = 1$), según la Ecuación~(\ref{eq:sustentacion}):
+    \begin{equation}
+        L = \frac{1}{2} \rho U_\infty^2 S C_L
+        \label{eq:sustentacion}
+    \end{equation}
+    donde $L$ es la fuerza de sustentación y $C_L$ es el coeficiente de sustentación (función directa del ángulo de ataque $\alpha$). Aunque el crucero nominal se desarrolla en un margen estrecho de ángulos de ataque positivos bajos (típicamente entre $2^\circ$ y $4^\circ$, disminuyendo progresivamente conforme baja el peso desde $W_i$ hasta $W_f$ en la Ecuación~(\ref{eq:breguet})) \cite{raymer2018}, resulta imprescindible evaluar el comportamiento de las geometrías facetadas fuera del punto de diseño. 
+    
+    Un barrido desde $\alpha = -4^\circ$ (que permite caracterizar el ángulo de sustentación nula $\alpha_{L=0}$ y maniobras de descenso o picado suave con $n < 1$) hasta $\alpha = 10^\circ$ (representativo de fases de ascenso, vuelo a alta carga alar o virajes sostenidos con $n > 1$) permite construir la polar aerodinámica completa $C_L(C_D)$ y verificar que las aristas vivas del facetado no inducen desprendimientos prematuros de la capa límite ni inestabilidades de cabeceo. Asimismo, se limita el extremo superior a $10^\circ$ porque, a $M = 0.85$, ángulos mayores suelen desencadenar fenómenos transónicos severos de separación inducida por choque (\textit{buffeting}), fuera de la envolvente de crucero. El incremento de $\Delta\alpha = 2^\circ$ ofrece un compromiso adecuado entre resolución de las curvas aerodinámicas y coste computacional en simulaciones CFD tridimensionales.
+\end{itemize}
+
+\subsection{Condiciones electromagnéticas}
+
+Desde el punto de vista de la baja observabilidad, las superficies superiores y frontales de una aeronave de combate (como el extradós alar) están expuestas principalmente a los radares aerotransportados de cazas interceptores, plataformas de alerta temprana y buscadores activos de misiles aire-aire o superficie-aire en fase terminal \cite{knott2004}.
+
+En el espectro electromagnético, los sistemas radar militares operan mayoritariamente en las bandas L ($1\mbox{--}2\ \mathrm{GHz}$), S ($2\mbox{--}4\ \mathrm{GHz}$) y X ($8\mbox{--}12\ \mathrm{GHz}$) \cite{knott2004}. La relación entre la frecuencia de operación del radar y la longitud de onda de la señal electromagnética viene dada por la Ecuación~(\ref{eq:longitud_onda}):
+
+\begin{equation}
+    \lambda = \frac{c}{f}
+    \label{eq:longitud_onda}
+\end{equation}
+
+donde $\lambda$ es la longitud de onda, $c \approx 3 \cdot 10^8\ \mathrm{m/s}$ es la velocidad de propagación de la onda electromagnética en el vacío (o aire) y $f$ es la frecuencia de emisión del radar.
+
+Para que un diseño facetado sea efectivo mediante el control de la reflexión especular (régimen óptico o de alta frecuencia), las dimensiones características de cada faceta deben ser mucho mayores que la longitud de onda incidente, cumpliendo habitualmente la denominada \textit{regla de las $10\lambda$}, expresada en la Ecuación~(\ref{eq:regla_10lambda}) \cite{knott2004}:
+
+\begin{equation}
+    L_{\mathrm{faceta}} \ge 10\lambda
+    \label{eq:regla_10lambda}
+\end{equation}
+
+donde $L_{\mathrm{faceta}}$ representa la longitud característica mínima de la arista de cada faceta plana que conforma la superficie de la aeronave. Por debajo de este umbral, los efectos de difracción en aristas y resonancia dominan la dispersión electromagnética, reduciendo la eficacia del facetado \cite{knott2004}.
+
+Si se diseñara la geometría para atenuar radares de vigilancia de baja frecuencia como la banda L ($f = 1\ \mathrm{GHz} \Rightarrow \lambda = 0.30\ \mathrm{m}$, según la Ecuación~(\ref{eq:longitud_onda})), se requerirían facetas con aristas mínimas de $L_{\mathrm{faceta}} = 3\ \mathrm{m}$ al aplicar la Ecuación~(\ref{eq:regla_10lambda}). Dado que las aeronaves de combate tácticas o vehículos aéreos de combate no tripulados (UCAV) de dimensiones habituales presentan longitudes características del orden de $10\mbox{--}12\ \mathrm{m}$ \cite{raymer2018}, esta restricción limitaría excesivamente el número de facetas disponibles, degradando de forma severa su eficiencia aerodinámica.
+
+Por consiguiente, el diseño electromagnético debe centrarse en la \textbf{banda X}, que resulta crítica en combate al ser la utilizada por los radares de control de tiro y guiado de misiles debido a su alta resolución angular \cite{knott2004}. Tomando el extremo inferior de dicha banda como caso más restrictivo para el dimensionamiento geométrico ($f = 8\ \mathrm{GHz}$), mediante la Ecuación~(\ref{eq:longitud_onda}) se obtiene una longitud de onda de $\lambda = 3.75\ \mathrm{cm}$, lo que establece, según la Ecuación~(\ref{eq:regla_10lambda}), una \textbf{longitud mínima de arista de $L_{\mathrm{faceta}} = 37.5\ \mathrm{cm}$}. Este tamaño permite discretizar la superficie de una aeronave de este tipo con un número suficiente de facetas para redirigir los ecos radar fuera de los sectores críticos sin comprometer sustancialmente sus prestaciones aerodinámicas.
+
+A modo de síntesis, en la Tabla~\ref{tab:condiciones_contorno} se recogen todos los parámetros aerodinámicos, atmosféricos y electromagnéticos establecidos como condiciones de contorno para el desarrollo de las simulaciones y el diseño geométrico del proyecto.
+
+\begin{table}[!htbp]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Parámetro} & \textbf{Símbolo} & \textbf{Valor / Rango} \\
+        \hline
+        \multicolumn{3}{|c|}{\textbf{Condiciones aerodinámicas y atmosféricas (ISA)}} \\
+        \hline
+        Régimen de misión & -- & Crucero a alta cota \\
+        \hline
+        Altitud de vuelo & $h$ & $11\ \mathrm{km}$ \\
+        \hline
+        Temperatura atmosférica & $T$ & $216.65\ \mathrm{K}$ \\
+        \hline
+        Presión estática atmosférica & $p$ & $22632\ \mathrm{Pa}$ ($22.63\ \mathrm{kPa}$) \\
+        \hline
+        Densidad del aire & $\rho$ & $0.364\ \mathrm{kg/m^3}$ \\
+        \hline
+        Viscosidad dinámica del aire & $\mu$ & $1.422 \cdot 10^{-5}\ \mathrm{Pa\cdot s}$ \\
+        \hline
+        Velocidad del sonido & $a$ & $295.1\ \mathrm{m/s}$ \\
+        \hline
+        Número de Mach & $M$ & $0.85$ ($U_\infty \approx 250.8\ \mathrm{m/s}$) \\
+        \hline
+        Ángulos de ataque & $\alpha$ & $[-4^\circ,\ 10^\circ]$ ($\Delta\alpha = 2^\circ$) \\
+        \hline
+        \multicolumn{3}{|c|}{\textbf{Condiciones electromagnéticas}} \\
+        \hline
+        Banda radar objetivo & -- & Banda X ($8\mbox{--}12\ \mathrm{GHz}$) \\
+        \hline
+        Frecuencia de dimensionamiento & $f$ & $8\ \mathrm{GHz}$ \\
+        \hline
+        Longitud de onda asociada & $\lambda$ & $3.75\ \mathrm{cm}$ \\
+        \hline
+        Criterio de dispersión óptica & -- & $L_{\mathrm{faceta}} \ge 10\lambda$ \\
+        \hline
+        Longitud mínima de arista & $L_{\mathrm{faceta}}$ & $37.5\ \mathrm{cm}$ \\
+        \hline
+    \end{tabular}
+    \caption{Resumen de las condiciones de contorno y parámetros de diseño establecidos.}
+    \label{tab:condiciones_contorno}
+\end{table}
+
+\section{Selección de la aeronave de referencia}
+
+Con el propósito de cuantificar de manera rigurosa tanto la reducción de la firma radar como la posible penalización aerodinámica introducida por el facetado, se decidió emplear una misma plataforma base en dos variantes: su geometría original de superficies suaves (modelo de control) y sus correspondientes versiones facetadas. Para garantizar la viabilidad técnica y científica del estudio, se establecieron los siguientes criterios de selección:
+
+\begin{itemize}
+    \item \textbf{Arquitectura de ala volante:} Elevada integración entre ala y fuselaje, prescindiendo de estabilizadores verticales convencionales que generen reflexiones especulares en diedros a $90^\circ$ y enmascaren el efecto del facetado alar \cite{knott2004, raymer2018}.
+    \item \textbf{Potencial de reducción de firma radar:} Una geometría base continua y no facetada previamente, sobre la cual la sustitución por paneles planos permita apreciar de forma clara la redistribución de los ecos radar \cite{knott2004}.
+    \item \textbf{Viabilidad geométrica para el facetado:} Ausencia de superficies canard, góndolas externas o tomas de aire con curvaturas complejas en doble S que impidan discretizar el extradós mediante facetas planas.
+    \item \textbf{Disponibilidad de datos geométricos y de validación:} Acceso público a planos o parámetros constructivos exactos para su modelado en CAD, así como a ensayos experimentales o simulaciones de referencia (aerodinámicas y electromagnéticas) con los que validar el modelo numérico.
+\end{itemize}
+
+\subsection{Cribado preliminar y selección inicial del Boeing X-45C}
+
+En una primera fase de búsqueda se evaluaron catorce aeronaves y prototipos militares pertenecientes a distintas categorías (cuyo estudio individualizado y fotografías se recogen en detalle en el Apéndice~\ref{anexo:cribado_aeronaves}):
+
+\begin{itemize}
+    \item \textbf{Cazas convencionales y de cuarta generación avanzada} (\textit{Eurofighter Typhoon, Mikoyan MiG-31, McDonnell Douglas F/A-18 C/D, F-15C, Sukhoi Su-27} y \textit{General Dynamics F-16XL}): Fueron descartados por presentar una marcada discontinuidad entre ala y fuselaje, tomas de aire que dejan expuestos los álabes del compresor y grandes estabilizadores verticales que dominan su firma radar. En el caso particular del F-16XL, su rendimiento depende de perfiles supercríticos con curvatura y torsión muy específicas que quedarían anuladas al facetar la superficie.
+    \item \textbf{Aeronaves furtivas consolidadas y configuraciones especiales} (\textit{Northrop Grumman B-2 Spirit, X-47B, Dassault nEUROn, Kratos XQ-58A Valkyrie, Northrop/McDonnell Douglas YF-23} y \textit{WZ-8}): Se desestimaron bien por contar ya con diseños altamente optimizados para baja observabilidad (como el B-2 o el X-47B), bien por incorporar tomas de aire en forma de W de compleja discretización (nEUROn), o por emplear propulsión cohete con elevada firma térmica (WZ-8).
+\end{itemize}
+
+Como resultado de este análisis preliminar, únicamente dos candidatos mostraron un encaje adecuado (Figura~\ref{fig:candidatos_finales}):
+
+\begin{itemize}
+    \item \textbf{SAAB 35 Draken:} Caza interceptor supersónico con una longitud de $15.35\ \mathrm{m}$, una envergadura de $9.42\ \mathrm{m}$ y una superficie alar de $49.2\ \mathrm{m}^2$. Su planta en doble delta de líneas rectas y su elevada integración ala-fuselaje facilitan la discretización en paneles planos, pero requiere sustituir su pronunciado estabilizador vertical por derivas inclinadas o \textit{winglets} para no comprometer su sección radar.
+    \item \textbf{Boeing X-45C:} Demostrador tecnológico de vehículo aéreo de combate no tripulado (UCAV) con configuración pura de ala volante, una longitud total de $39\ \mathrm{ft}$ ($11.89\ \mathrm{m}$), una envergadura de $49\ \mathrm{ft}$ ($14.94\ \mathrm{m}$), una altura máxima de $4\ \mathrm{ft}$ ($1.22\ \mathrm{m}$) y un peso máximo al despegue de $36\,500\ \mathrm{lb}$ ($16\,556\ \mathrm{kg}$) \cite{wise2003}. Además, incorpora una toma de aire dorsal integrada que oculta los álabes del motor y presenta superficies suaves continuas idóneas para estudiar el impacto del facetado.
+\end{itemize}
+
+\begin{figure}[!htbp]
+    \centering
+    % \includegraphics[width=0.9\textwidth]{img/draken_x45c.png}
+    \caption{Aeronaves finalistas de la primera etapa de selección: SAAB 35 Draken (izquierda) y Boeing X-45C (derecha).}
+    \label{fig:candidatos_finales}
+\end{figure}
+
+Se seleccionó inicialmente el Boeing X-45C al tratarse de un ala volante pura que no requería modificar ni suprimir superficies estabilizadoras verticales como ocurría en el Draken.
+
+\subsection{Reevaluación y selección definitiva de la configuración SACCON}
+
+Al abordar la fase de reconstrucción tridimensional del Boeing X-45C en Autodesk Fusion 360 (Figura~\ref{fig:cad_x45c}) y recopilar literatura científica para la validación del modelo CFD, se detectó una limitación crítica: debido a la naturaleza confidencial del programa militar, únicamente se dispone de cotas generales externas (longitud de $39\ \mathrm{ft}$, envergadura de $49\ \mathrm{ft}$ y altura de $4\ \mathrm{ft}$) \cite{wise2003}, careciendo de planos detallados de sus perfiles alares y secciones transversales, así como de datos experimentales públicos suficientes para validar la malla y el modelo de turbulencia.
+
+\begin{figure}[!htbp]
+    \centering
+    % \includegraphics[width=0.85\textwidth]{img/modelo_cad_x45c.png}
+    \caption{Reconstrucción preliminar en Autodesk Fusion 360 de la geometría del Boeing X-45C a partir de sus vistas generales.}
+    \label{fig:cad_x45c}
+\end{figure}
+
+Ante la imposibilidad de garantizar una validación numérica rigurosa sin introducir hipótesis geométricas arbitrarias, se reorientó la búsqueda hacia configuraciones UCAV de referencia abierta ampliamente documentadas en la literatura aeroespacial, comparando dos modelos principales cuyas plantas y dimensiones características se muestran en la Figura~\ref{fig:comparativa_ucav}:
+
+\begin{enumerate}
+    \item \textbf{Configuración 1303 UCAV:} Plataforma en ala volante con flecha de borde de ataque de $47^\circ$, alargamiento $AR = 3.85$, una envergadura de $54.0\ \mathrm{ft}$ ($16.46\ \mathrm{m}$), una longitud de $33.6\ \mathrm{ft}$ ($10.24\ \mathrm{m}$) y una superficie alar de referencia de $755\ \mathrm{ft}^2$ ($70.14\ \mathrm{m}^2$) \cite{wong2007}. Aunque cuenta con abundantes estudios aerodinámicos publicados en régimen subsónico y transónico \cite{wong2007}, presenta una disponibilidad limitada de ensayos públicos de sección radar (RCS) que permitan contrastar la componente electromagnética del proyecto.
+    \item \textbf{Configuración SACCON (\textit{Stability and Control Configuration}):} Ala volante con planta en forma de lambda y ángulo de flecha $\Lambda = 53^\circ$, diseñada específicamente en el marco del grupo de trabajo AVT-161 de la OTAN como banco de pruebas estándar para vehículos aéreos no tripulados de baja observabilidad \cite{cummings2012, schutte2012}.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+    \centering
+    % \includegraphics[width=0.95\textwidth]{img/comparativa_1303_saccon.png}
+    \caption{Parámetros geométricos y vistas en planta de las configuraciones abiertas evaluadas: 1303 UCAV (izquierda) y SACCON (derecha).}
+    \label{fig:comparativa_ucav}
+\end{figure}
+
+Finalmente, se seleccionó la \textbf{configuración SACCON} como aeronave de referencia del presente trabajo. Esta elección responde a tres ventajas determinantes: en primer lugar, su geometría está completamente definida de forma analítica y paramétrica, con una envergadura de referencia $b_{\mathrm{ref}} = 1.538\ \mathrm{m}$, cuerda media aerodinámica $c_{\mathrm{ref}} = 0.479\ \mathrm{m}$, cuerda en el encastre $c_{\mathrm{root}} = 1.060\ \mathrm{m}$ y superficie de referencia $S_{\mathrm{ref}} = 0.77\ \mathrm{m}^2$ en su modelo estándar de túnel de viento \cite{cummings2012}, lo que permite escalarla linealmente a dimensiones operativas reales (factor de escala $10:1$, obteniendo una longitud en el encastre de $10.60\ \mathrm{m}$ y una envergadura de $15.38\ \mathrm{m}$, acordes con el rango de $10\mbox{--}12\ \mathrm{m}$ considerado en el dimensionamiento electromagnético); en segundo lugar, dispone de una extensa base de datos experimentales en túnel de viento para validar las simulaciones aerodinámicas \cite{cummings2012, schutte2012}; y, por último, cuenta con estudios publicados de RCS que permiten verificar la fiabilidad del análisis electromagnético antes de evaluar las variantes facetadas \cite{lorke2012}.

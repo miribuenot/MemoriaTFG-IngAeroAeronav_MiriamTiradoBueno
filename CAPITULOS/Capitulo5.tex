@@ -191,11 +191,22 @@ Como resultado de este análisis preliminar, únicamente dos candidatos mostraro
 
 \begin{figure}[!htbp]
     \centering
-    % \includegraphics[width=0.9\textwidth]{img/draken_x45c.png}
-    \caption{Aeronaves finalistas de la primera etapa de selección: SAAB 35 Draken (izquierda) y Boeing X-45C (derecha).}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/j35.jpg}
+        \caption{SAAB 35 Draken \cite{img_draken}.}
+        \label{fig:draken_finalista}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{img/x45C.jpg}
+        \caption{Boeing X-45C \cite{img_x45c}.}
+        \label{fig:x45c_finalista}
+    \end{subfigure}
+    \caption{Aeronaves finalistas de la primera etapa de selección: SAAB 35 Draken (izquierda) \cite{img_draken} y Boeing X-45C (derecha) \cite{img_x45c}.}
     \label{fig:candidatos_finales}
 \end{figure}
-
 Se seleccionó inicialmente el Boeing X-45C al tratarse de un ala volante pura que no requería modificar ni suprimir superficies estabilizadoras verticales como ocurría en el Draken.
 
 \subsection{Reevaluación y selección definitiva de la configuración SACCON}
@@ -218,9 +229,128 @@ Ante la imposibilidad de garantizar una validación numérica rigurosa sin intro
 
 \begin{figure}[!htbp]
     \centering
-    % \includegraphics[width=0.95\textwidth]{img/comparativa_1303_saccon.png}
-    \caption{Parámetros geométricos y vistas en planta de las configuraciones abiertas evaluadas: 1303 UCAV (izquierda) y SACCON (derecha).}
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        % \includegraphics[width=\textwidth]{img/1303_ucav.png}
+        \caption{Configuración 1303 UCAV \cite{wong2007}.}
+        \label{fig:1303_ucav}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        % \includegraphics[width=\textwidth]{img/saccon.png}
+        \caption{Configuración SACCON \cite{cummings2012}.}
+        \label{fig:saccon}
+    \end{subfigure}
+    \caption{Parámetros geométricos y vistas en planta de las configuraciones abiertas evaluadas: 1303 UCAV (izquierda) \cite{wong2007} y SACCON (derecha) \cite{cummings2012}.}
     \label{fig:comparativa_ucav}
 \end{figure}
 
 Finalmente, se seleccionó la \textbf{configuración SACCON} como aeronave de referencia del presente trabajo. Esta elección responde a tres ventajas determinantes: en primer lugar, su geometría está completamente definida de forma analítica y paramétrica, con una envergadura de referencia $b_{\mathrm{ref}} = 1.538\ \mathrm{m}$, cuerda media aerodinámica $c_{\mathrm{ref}} = 0.479\ \mathrm{m}$, cuerda en el encastre $c_{\mathrm{root}} = 1.060\ \mathrm{m}$ y superficie de referencia $S_{\mathrm{ref}} = 0.77\ \mathrm{m}^2$ en su modelo estándar de túnel de viento \cite{cummings2012}, lo que permite escalarla linealmente a dimensiones operativas reales (factor de escala $10:1$, obteniendo una longitud en el encastre de $10.60\ \mathrm{m}$ y una envergadura de $15.38\ \mathrm{m}$, acordes con el rango de $10\mbox{--}12\ \mathrm{m}$ considerado en el dimensionamiento electromagnético); en segundo lugar, dispone de una extensa base de datos experimentales en túnel de viento para validar las simulaciones aerodinámicas \cite{cummings2012, schutte2012}; y, por último, cuenta con estudios publicados de RCS que permiten verificar la fiabilidad del análisis electromagnético antes de evaluar las variantes facetadas \cite{lorke2012}.
+
+\section{Variables del diseño facetado}
+
+Una vez seleccionada la configuración SACCON como geometría base de control, es necesario parametrizar el proceso de discretización de su superficie mediante paneles planos. Dado que toda modificación orientada a reducir la sección radar (RCS) repercute directamente en el campo de presiones, el desarrollo de la capa límite y la generación de sustentación, se ha definido un conjunto de variables geométricas divididas en dos grupos: parámetros específicos de la topología del facetado y parámetros globales de la planta alar.
+
+\subsection{Variables específicas del facetado}
+
+\begin{itemize}
+    \item \textbf{Número de facetas ($N$):} Queda condicionado por la longitud mínima permitida para las aristas de cada panel plano. Como se estableció en la Ecuación~(\ref{eq:regla_10lambda}), para garantizar que las facetas operen en régimen óptico de reflexión especular frente a radares en banda X ($L_{\mathrm{faceta}} \ge 37.5\ \mathrm{cm}$ a escala real, equivalente a $3.75\ \mathrm{cm}$ en el modelo de túnel de viento a escala $1:10$), el número total de paneles $N$ no se fija arbitrariamente a priori, sino que resulta de la discretización geométrica máxima compatible con dicha restricción de tamaño mínimo y con los ángulos de inclinación seleccionados \cite{knott2004}.
+
+    \item \textbf{Posición longitudinal de la cresta ($x_c/c$):} Representa la fracción de la cuerda local $c$ donde se ubica la arista superior que divide la rampa delantera de compresión (o aceleración) y la rampa trasera de expansión del extradós facetado. Esta arista fija el punto de quiebre geométrico donde se produce la máxima aceleración local del flujo y, en régimen transónico, donde tiende a formarse la onda de choque principal sobre el extradós \cite{hoerner1965}. Mientras que un perfil supersónico romboidal simétrico sitúa su espesor máximo en $x_c/c = 50\%$, adelantar la cresta suaviza el gradiente adverso de presiones en la rampa posterior y retrasa el desprendimiento de la capa límite, a costa de intensificar la succión y la posible onda de choque en la zona delantera \cite{hoerner1965}. Por ello, se ha tomado $x_c/c = 35\%$ como valor de referencia y se evaluarán adicionalmente posiciones al $50\%$ y $60\%$.
+
+    \item \textbf{Espesor relativo máximo ($t/c$):} Define la relación entre el espesor máximo $t$ de la sección y su cuerda local $c$. La configuración SACCON original presenta un espesor relativo en la zona central superior al $14\%$ \cite{cummings2012}, adecuado para régimen subsónico pero penalizante en vuelo transónico alto debido al incremento de la resistencia de onda $C_{D,w}$ \cite{raymer2018}. No obstante, reducir excesivamente $t/c$ comprometería el volumen interno necesario para alojar la planta motriz, los depósitos de combustible y los sistemas de a bordo. En consecuencia, se ha establecido un valor base de $t/c = 4\%$ y se analizarán configuraciones de $6\%$ y $8\%$, cubriendo el margen óptimo recomendado para aeronaves tácticas de alta velocidad \cite{raymer2018}.
+
+    \item \textbf{Ángulo de cuña frontal ($\delta_{\mathrm{LE}}$):} Es el ángulo de inclinación de la primera faceta del borde de ataque respecto al plano horizontal de referencia. Este parámetro gobierna tanto la intensidad de la compresión inicial como la dispersión frontal de las ondas radar incidentes. En régimen supersónico, la relación entre el número de Mach $M$, el ángulo de deflexión o cuña $\delta_{\mathrm{LE}}$ y el ángulo de la onda de choque oblicua $\beta_s$ viene dada por la relación $\theta\mbox{--}\beta\mbox{--}M$, expresada en la Ecuación~(\ref{eq:theta_beta_m}) \cite{anderson2003}:
+    \begin{equation}
+        \tan \delta_{\mathrm{LE}} = 2 \cot \beta_s \left[ \frac{M^2 \sin^2 \beta_s - 1}{M^2 (\gamma + \cos 2\beta_s) + 2} \right]
+        \label{eq:theta_beta_m}
+    \end{equation}
+    donde $\beta_s$ es el ángulo de inclinación de la onda de choque respecto a la corriente libre y $\gamma = 1.4$ es el coeficiente adiabático del aire. De acuerdo con la Ecuación~(\ref{eq:theta_beta_m}), existe un ángulo máximo de deflexión $\delta_{\max}$ por encima del cual la onda de choque se desprende del borde de ataque (\textit{detached shock}), incrementando drásticamente la resistencia de onda; para un eventual régimen supersónico de $M = 1.5$, este límite se sitúa en torno a $\delta_{\max} \approx 12^\circ$ en flujo bidimensional y se amplía por efecto de la flecha alar \cite{anderson2003}. Asimismo, ángulos $\delta_{\mathrm{LE}}$ reducidos favorecen la deflexión de los ecos radar fuera del cono frontal. Por ello, se fija $\delta_{\mathrm{LE}} = 15^\circ$ como configuración base y se estudiarán valores de $10^\circ$, $12^\circ$ y $20^\circ$.
+
+    \item \textbf{Inclinación lateral de las facetas ($\delta_{\mathrm{slope}}$):} Corresponde al ángulo diedro transversal que forman las facetas laterales del extradós respecto al plano horizontal. Desde el punto de vista electromagnético, deben evitarse inclinaciones próximas a $90^\circ$ (que reflejarían la energía incidente directamente hacia radares laterales) así como ángulos excesivamente tendidos que impidan obtener volumen útil en el fuselaje integrado \cite{knott2004}. Tomando como referencia criterios aplicados en aeronaves facetadas operativas como el F-117A (cuyas superficies laterales se sitúan en el entorno de $30^\circ\mbox{--}40^\circ$), se ha seleccionado $\delta_{\mathrm{slope}} = 30^\circ$ como caso base y se analizarán inclinaciones de $40^\circ$, $50^\circ$ y $60^\circ$ para evaluar el compromiso entre capacidad volumétrica y resistencia aerodinámica.
+
+    \item \textbf{Radio de redondeo de las aristas ($r_{\mathrm{edge}}$):} Permite comparar el comportamiento de intersecciones entre facetas con aristas vivas ($r_{\mathrm{edge}} = 0\ \mathrm{mm}$) frente a aristas ligeramente suavizadas ($r_{\mathrm{edge}} = 5\ \mathrm{mm}$). Mientras que las aristas vivas minimizan la difracción especular directa hacia el radar \cite{knott2004}, pueden inducir vórtices localizados o separaciones prematuras de la capa límite a ángulos de ataque elevados; el redondeo controlado permite cuantificar dicha penalización aerodinámica.
+\end{itemize}
+
+\subsection{Variables geométricas globales de la planta alar}
+
+\begin{itemize}
+    \item \textbf{Torsión geométrica negativa ($\theta$):} Consiste en la disminución progresiva del ángulo de incidencia de las secciones alares desde el encastre hasta la punta del ala (\textit{washout}). En configuraciones de ala volante sin estabilizador horizontal de cola, la torsión negativa es fundamental para garantizar la estabilidad longitudinal estática (desplazando el centro aerodinámico y generando un momento de cabeceo positivo a sustentación nula $C_{m,0} > 0$) y para retrasar la entrada en pérdida en las puntas del ala \cite{raymer2018}. No obstante, introducir torsión alabea ligeramente el intradós plano, dispersando parte de la reflexión radar en varias direcciones. Siguiendo las recomendaciones de diseño conceptual para alas volantes \cite{raymer2018}, se parte de $\theta = 0^\circ$ (intradós estrictamente plano) y se estudiarán valores de torsión negativa de $-2^\circ$, $-4^\circ$ y $-6^\circ$.
+
+    \item \textbf{Ángulo de flecha del borde de ataque ($\Lambda$):} Además de alinear los bordes de ataque para redirigir los picos de sección radar fuera del sector frontal \cite{knott2004}, la flecha retrasa la aparición de efectos de compresibilidad al reducir la componente del número de Mach normal al borde de ataque ($M_n = M \cos\Lambda$) \cite{raymer2018}. Si se considera la posibilidad de que la plataforma realice incursiones supersónicas de hasta $M = 1.5$, el semiángulo del cono de Mach $\mu$ viene dado por la Ecuación~(\ref{eq:cono_mach}) \cite{anderson2003}:
+    \begin{equation}
+        \mu = \arcsin\left(\frac{1}{M}\right)
+        \label{eq:cono_mach}
+    \end{equation}
+    donde $\mu$ es el ángulo de Mach. Evaluando la Ecuación~(\ref{eq:cono_mach}) para $M = 1.5$, se obtiene $\mu \approx 41.8^\circ$, por lo que el ángulo de flecha debe satisfacer $\Lambda > 42^\circ$ para mantener un borde de ataque subsónico. En consecuencia, se ha tomado como referencia $\Lambda = 53^\circ$ (ángulo nativo de la configuración SACCON \cite{cummings2012}) y se evaluarán variaciones hacia $\Lambda = 45^\circ$ y $\Lambda = 66^\circ$.
+
+    \item \textbf{Ángulo de diedro ($\Gamma$):} Se mantiene fijo en $\Gamma = 0^\circ$ en todas las configuraciones analizadas con el fin de preservar la planaridad del intradós y evitar la formación de reflectores angulares con el terreno o con radares terrestres.
+\end{itemize}
+
+\subsection{Definición de la matriz de casos de estudio y proceso de optimización}
+
+El objetivo último de este barrido paramétrico es alimentar un \textbf{proceso de optimización numérica multiobjetivo} que permita determinar la geometría facetada óptima, maximizando su rendimiento aerodinámico al tiempo que se minimiza su sección radar (RCS) en banda X. Al evaluar cada variable de forma independiente respecto a una configuración facetada base (\textit{one-factor-at-a-time}), se evita el elevado coste computacional de un diseño factorial completo y se aísla la sensibilidad aerodinámica y electromagnética de cada parámetro.
+
+La metodología de cálculo y optimización se estructura en cuatro etapas consecutivas a partir de los 18 casos recogidos en la Tabla~\ref{tab:matriz_casos}:
+
+\begin{enumerate}
+    \item \textbf{Caracterización de la geometría original y determinación del punto de diseño (Caso~1):} Se simula la configuración SACCON original de superficies suaves en todo el rango de ángulos de ataque definido ($\alpha \in [-4^\circ, 10^\circ]$) para obtener sus curvas aerodinámicas de referencia e identificar el ángulo de ataque que proporciona el mayor rendimiento aerodinámico ($C_L/C_D$), el cual queda fijado como \textbf{punto de diseño} del estudio. Paralelamente, se evalúa su firma radar (RCS) en banda X ($8\mbox{--}12\ \mathrm{GHz}$) para establecer la línea base electromagnética.
+    
+    \item \textbf{Evaluación aerodinámica y electromagnética de las configuraciones facetadas (Casos~2 a 18):} Cada una de las variantes geométricas generadas a partir de la configuración facetada base (Caso~2) se evalúa mediante simulación CFD en el punto de diseño determinado para la aeronave original, extendiendo el análisis en su entorno angular cercano con el fin de identificar, para cada caso individual, su respectivo punto de máximo rendimiento aerodinámico. Asimismo, se calcula la respuesta electromagnética (RCS en banda X) de cada variante para cuantificar la atenuación obtenida frente al modelo original.
+    
+    \item \textbf{Proceso de optimización en MATLAB:} Con los resultados aerodinámicos y de firma radar extraídos en el paso anterior para cada parámetro geométrico ($x_c/c$, $t/c$, $\delta_{\mathrm{LE}}$, $\delta_{\mathrm{slope}}$, $r_{\mathrm{edge}}$, $\theta$ y $\Lambda$), se implementa un algoritmo de optimización en \textsc{Matlab} que pondera ambos criterios para sintetizar la \textbf{geometría facetada óptima}.
+    
+    \item \textbf{Validación y comparación global de la geometría resultante:} Finalmente, la geometría facetada óptima obtenida tras el proceso en \textsc{Matlab} se modela y simula nuevamente mediante CFD en todo el barrido de ángulos de ataque ($\alpha \in [-4^\circ, 10^\circ]$) y se analiza electromagnéticamente en banda X, comparando de manera directa sus prestaciones aerodinámicas y su reducción de RCS frente a la configuración SACCON original (Caso~1) en toda la envolvente de estudio.
+\end{enumerate}
+
+En la Tabla~\ref{tab:matriz_casos} se detalla la matriz completa de los 18 casos geométricos definidos para ejecutar este procedimiento bajo las condiciones de contorno establecidas en la Tabla~\ref{tab:condiciones_contorno}.
+
+\begin{table}[!htbp]
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.05}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{Caso} & \textbf{Configuración / Variable} & $x_c/c$ & $t/c$ & $\delta_{\mathrm{LE}}$ & $\delta_{\mathrm{slope}}$ & $r_{\mathrm{edge}}$ & $\theta$ & $\Lambda$ \\
+        \hline
+        \textbf{1} & SACCON original (control) & -- & -- & -- & -- & -- & -- & $53^\circ$ \\
+        \hline
+        \textbf{2} & \textbf{Facetada base} & \textbf{35\%} & \textbf{4\%} & $\mathbf{15^\circ}$ & $\mathbf{30^\circ}$ & \textbf{Sí} & $\mathbf{0^\circ}$ & $\mathbf{53^\circ}$ \\
+        \hline
+        \textbf{3} & Posición de cresta & \textbf{50\%} & 4\% & $15^\circ$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{4} & Posición de cresta & \textbf{60\%} & 4\% & $15^\circ$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{5} & Espesor relativo máximo & 35\% & \textbf{6\%} & $15^\circ$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{6} & Espesor relativo máximo & 35\% & \textbf{8\%} & $15^\circ$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{7} & Ángulo de cuña frontal & 35\% & 4\% & $\mathbf{10^\circ}$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{8} & Ángulo de cuña frontal & 35\% & 4\% & $\mathbf{12^\circ}$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{9} & Ángulo de cuña frontal & 35\% & 4\% & $\mathbf{20^\circ}$ & $30^\circ$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{10} & Inclinación lateral facetas & 35\% & 4\% & $15^\circ$ & $\mathbf{40^\circ}$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{11} & Inclinación lateral facetas & 35\% & 4\% & $15^\circ$ & $\mathbf{50^\circ}$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{12} & Inclinación lateral facetas & 35\% & 4\% & $15^\circ$ & $\mathbf{60^\circ}$ & Sí & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{13} & Aristas vivas ($0\ \mathrm{mm}$) & 35\% & 4\% & $15^\circ$ & $30^\circ$ & \textbf{No} & $0^\circ$ & $53^\circ$ \\
+        \hline
+        \textbf{14} & Torsión geométrica negativa & 35\% & 4\% & $15^\circ$ & $30^\circ$ & Sí & $\mathbf{-2^\circ}$ & $53^\circ$ \\
+        \hline
+        \textbf{15} & Torsión geométrica negativa & 35\% & 4\% & $15^\circ$ & $30^\circ$ & Sí & $\mathbf{-4^\circ}$ & $53^\circ$ \\
+        \hline
+        \textbf{16} & Torsión geométrica negativa & 35\% & 4\% & $15^\circ$ & $30^\circ$ & Sí & $\mathbf{-6^\circ}$ & $53^\circ$ \\
+        \hline
+        \textbf{17} & Ángulo de flecha & 35\% & 4\% & $15^\circ$ & $30^\circ$ & Sí & $0^\circ$ & $\mathbf{45^\circ}$ \\
+        \hline
+        \textbf{18} & Ángulo de flecha & 35\% & 4\% & $15^\circ$ & $30^\circ$ & Sí & $0^\circ$ & $\mathbf{66^\circ}$ \\
+        \hline
+    \end{tabular}
+    \caption{Matriz de casos geométricos definidos para el estudio paramétrico (con diedro fijo $\Gamma = 0^\circ$ y número de facetas $N$ determinado por $L_{\mathrm{faceta}} \ge 10\lambda$).}
+    \label{tab:matriz_casos}
+\end{table}
